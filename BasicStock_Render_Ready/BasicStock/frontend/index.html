@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BasicStock | Inventory Admin</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="shell">
+<header><div><p class="eyebrow">URBANWEAR / OPERATIONS</p><h1>BasicStock</h1><p class="muted">Inventory control workspace</p></div><div id="userArea"></div></header>
+<section id="loginCard" class="panel login"><h2>Admin sign in</h2><p class="muted">Use one of the demo accounts listed in README.</p>
+<form id="loginForm"><label>Username<input id="username" value="admin" required></label><label>Password<input id="password" type="password" value="admin123" required></label><button>Sign in</button><p id="loginError" class="error"></p></form></section>
+<div id="app" hidden>
+<nav><button class="nav active" data-tab="overview">Overview</button><button class="nav" data-tab="inventory">Inventory</button><button class="nav" data-tab="assistant">Prompt console</button></nav>
+<section id="overview" class="tab"><div class="stats" id="stats"></div><div class="panel"><div class="section-head"><div><h2>Stock overview</h2><p class="muted">Quick snapshot of the current catalogue.</p></div><button id="refresh">Refresh</button></div><div id="lowStock"></div></div></section>
+<section id="inventory" class="tab" hidden><div class="panel"><div class="section-head"><div><h2>Product inventory</h2><p class="muted">Add and maintain product records.</p></div><div class="actions"><label class="filebtn">Import CSV<input type="file" id="csvFile" accept=".csv"></label><button id="export">Export CSV</button></div></div>
+<form id="productForm" class="product-form"><input type="hidden" id="productId"><input id="pname" placeholder="Product name" required><input id="psku" placeholder="SKU"><input id="pcategory" placeholder="Category"><input id="pprice" type="number" min="0" step=".01" placeholder="Price" required><input id="pstock" type="number" min="0" placeholder="Stock" required><button id="saveProduct">Add product</button></form>
+<div class="table-wrap"><table><thead><tr><th>Product</th><th>SKU</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead><tbody id="products"></tbody></table></div><p id="inventoryMsg" class="muted"></p></div></section>
+<section id="assistant" class="tab" hidden><div class="panel"><h2>Prompt console</h2><p class="muted">Try: “show products”, “low stock products”, “dashboard summary”.</p><form id="promptForm" class="prompt-form"><input id="promptText" placeholder="Ask about your inventory..." required><button>Run prompt</button></form><pre id="promptResult">Your result will appear here.</pre></div></section>
+</div></main><script src="app.js"></script></body></html>

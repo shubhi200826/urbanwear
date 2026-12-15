@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: basicstock-urbanwear
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: AGENT_API_KEY
+        generateValue: true
+      - key: DB_PATH
+        value: /var/data/basicstock.db
+      - key: COOKIE_SECURE
+        value: "true"
+    disk:
+      name: basicstock-data
+      mountPath: /var/data
+      sizeGB: 1
