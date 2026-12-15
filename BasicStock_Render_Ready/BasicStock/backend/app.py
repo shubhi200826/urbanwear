@@ -2,7 +2,7 @@ import os, csv, io, secrets
 from functools import wraps
 from flask import Flask, request, jsonify, session, send_file, send_from_directory
 from werkzeug.security import generate_password_hash, check_password_hash
-from database import init_db, get_db
+from .database import init_db, get_db
 from dotenv import load_dotenv
 
 load_dotenv()
